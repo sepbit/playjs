@@ -1,0 +1,10 @@
+.CodeMirror {
+  min-height: 24rem;
+  border: 0;
+  font-size: 0.95rem;
+}
+
+#log {
+  min-height: 8rem;
+  resize: vertical;
+}

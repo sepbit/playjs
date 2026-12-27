@@ -22,7 +22,7 @@
  * @licend  The above is the entire license notice
  * for the JavaScript code in this page.
  */
-/* global $, editor */
+/* global editor */
 
 const consoleLog = console.log
 // const consoleError = window.onerror
@@ -85,15 +85,15 @@ function router () {
   const footer = document.getElementById('footer')
 
   if (window.location.hash === '#/about') {
-    footer.style.display = 'none'
-    home.style.display = 'none'
-    about.style.display = ''
+    footer.classList.add('d-none')
+    home.classList.add('d-none')
+    about.classList.remove('d-none')
     document.body.scrollTop = 0
     document.documentElement.scrollTop = 0
   } else {
-    footer.style.display = ''
-    home.style.display = ''
-    about.style.display = 'none'
+    footer.classList.remove('d-none')
+    home.classList.remove('d-none')
+    about.classList.add('d-none')
     document.body.scrollTop = 0
     document.documentElement.scrollTop = 0
   }

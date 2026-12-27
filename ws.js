@@ -1,11 +1,11 @@
 /* global caches, fetch, self */
 
-const cacheName = 'playjs-v1'
+const cacheName = 'playjs-v4'
 const contentToCache = [
   '/',
   '/index.html',
   '/favicon.ico',
-  '/assets/style.css',
+  '/assets/css/style.css',
   '/assets/images/44.png',
   '/assets/images/50.png',
   '/assets/images/150.png',
@@ -13,11 +13,9 @@ const contentToCache = [
   '/assets/images/512.png',
   '/assets/images/maskable-192.png',
   '/assets/images/maskable-512.png',
-  '/assets/app.js',
-  'https://code.jquery.com/jquery-3.5.1.slim.min.js',
-  'https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js',
-  'https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js',
-  'https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css',
+  '/assets/js/app.js',
+  'https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js',
+  'https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/codemirror.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/mode/javascript/javascript.js',
   'https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/addon/selection/active-line.js',

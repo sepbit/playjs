@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PlayJS</title>
+    <meta name="description" content="Uma simples plataforma para executar JavaScript" />
+    <meta name="author" content="Vitor Guia" />
+    <meta name="copyright" content="&copy; 2020 Vitor Guia" />
+    <meta property="og:image" content="/assets/images/1200x630.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#212529" />
+
+    <!-- Bootstrap -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <!-- CodeMirror -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/codemirror.min.css"
+    />
+    <!-- Custom -->
+    <link rel="stylesheet" href="/assets/css/style.css" />
+  </head>
+  <body class="bg-dark-subtle d-flex flex-column min-vh-100">
+    <noscript>Por favor habilite o JavaScript em seu navegador!</noscript>
+
+    <nav class="navbar navbar-dark bg-dark sticky-top shadow-sm">
+      <div class="container-fluid container-xxl py-2">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" href="#">
+          <span class="d-inline-flex align-items-center justify-content-center bg-primary rounded-3" style="width: 2rem; height: 2rem;">JS</span>
+          <span>PlayJS</span>
+        </a>
+        <div class="d-flex align-items-center gap-3">
+          <span class="d-none d-sm-inline text-white-50 small">JavaScript playground</span>
+          <a class="btn btn-sm btn-outline-light rounded-pill px-3" href="/#/about">Sobre</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Home page -->
+    <main class="container-fluid flex-grow-1 py-3 py-lg-4" id="home">
+      <div class="row justify-content-center">
+        <div class="col-xxl-10 col-xl-11">
+          <section class="card border-0 rounded-4 shadow-lg overflow-hidden" aria-label="Editor JavaScript">
+            <header class="card-header bg-dark text-white border-0 p-3 p-lg-4">
+              <div class="d-flex flex-column flex-md-row justify-content-between gap-3">
+                <div>
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge rounded-pill text-bg-success">Pronto</span>
+                    <span class="text-white-50 small">Executa no seu navegador</span>
+                  </div>
+                  <h1 class="h3 mb-1">Seu playground JavaScript</h1>
+                  <p class="text-white-50 mb-0">Escreva, teste e baixe seus experimentos.</p>
+                </div>
+                <div class="d-flex align-items-end text-white-50 small">Sem cadastro · Sem servidor</div>
+              </div>
+            </header>
+
+            <div class="card-body bg-body p-3 p-lg-4">
+              <div class="d-flex flex-column flex-lg-row gap-2 mb-3">
+                <div class="input-group flex-grow-1">
+                  <span class="input-group-text bg-body-tertiary">Arquivo</span>
+                  <input type="text" class="form-control" id="name" value="project.js" aria-label="Nome do arquivo" required />
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" class="btn btn-primary px-3" id="execute">
+                    <span aria-hidden="true">▶</span> Executar
+                  </button>
+                  <button class="btn btn-outline-secondary px-3" type="button" id="download">Baixar</button>
+                  <label class="btn btn-outline-secondary mb-0 px-3">
+                    Enviar
+                    <input type="file" accept="application/javascript" id="upload" hidden />
+                  </label>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <label class="form-label fw-semibold mb-0" for="code">Código</label>
+                <span class="text-body-secondary small">JavaScript</span>
+              </div>
+              <div class="bg-white rounded-3 shadow-sm overflow-hidden">
+                <textarea id="code" required></textarea>
+              </div>
+
+              <div class="d-flex align-items-center justify-content-between mt-4 mb-2">
+                <div>
+                  <label class="form-label fw-semibold mb-0" for="log">Console</label>
+                  <span class="text-body-secondary small ms-2">Resultado da execução</span>
+                </div>
+                <span class="badge rounded-pill text-bg-secondary fw-normal">Saída</span>
+              </div>
+              <textarea id="log" class="form-control font-monospace bg-dark text-light border-0 rounded-3 shadow-sm" readonly aria-label="Saída do console" placeholder="A saída do seu código aparecerá aqui..."></textarea>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- About page -->
+    <main class="container flex-grow-1 py-4 py-lg-5 d-none" id="about">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <section class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+              <p class="text-primary text-uppercase small fw-semibold mb-2">Sobre o projeto</p>
+              <h1 class="h2 mb-3">PlayJS</h1>
+              <p class="text-body-secondary">
+                Uma simples plataforma para executar JavaScript,
+                <a href="https://github.com/sepbit/playjs" target="_blank" rel="noopener">código fonte</a>.
+              </p>
+
+              <hr class="my-4" />
+
+              <h2 class="h4">Licença</h2>
+              <p>Copyright (C) 2020 Vitor Guia</p>
+              <p class="text-body-secondary">
+                Este programa vem com ABSOLUTAMENTE SEM NENHUMA GARANTIA. Este é um software livre e você pode redistribuí-lo sob certas condições, veja as licenças abaixo.
+              </p>
+
+              <h3 class="h5 mt-4">Licenças do JavaScript</h3>
+              <div class="table-responsive">
+                <table class="table table-striped align-middle" id="jslicense-labels1">
+                  <tr>
+                    <td><a href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">bootstrap.bundle.min.js</a></td>
+                    <td><a href="http://www.jclark.com/xml/copying.txt">Expat</a></td>
+                    <td><a href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.js">bootstrap.bundle.js</a></td>
+                  </tr>
+                  <tr>
+                    <td><a href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/codemirror.min.js">codemirror.min.js</a></td>
+                    <td><a href="http://www.jclark.com/xml/copying.txt">Expat</a></td>
+                    <td><a href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/codemirror.js">codemirror.js</a></td>
+                  </tr>
+                  <tr>
+                    <td><a href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/mode/javascript/javascript.js">javascript.js</a></td>
+                    <td><a href="http://www.jclark.com/xml/copying.txt">Expat</a></td>
+                    <td><a href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/mode/javascript/javascript.js">javascript.js</a></td>
+                  </tr>
+                  <tr>
+                    <td><a href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/addon/selection/active-line.js">active-line.js</a></td>
+                    <td><a href="http://www.jclark.com/xml/copying.txt">Expat</a></td>
+                    <td><a href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/addon/selection/active-line.js">active-line.js</a></td>
+                  </tr>
+                  <tr>
+                    <td><a href="/assets/js/app.js">app.js</a></td>
+                    <td><a href="http://www.gnu.org/licenses/gpl-3.0.html">GNU-GPL-3.0-or-later</a></td>
+                    <td><a href="/assets/js/app.js">app.js</a></td>
+                  </tr>
+                </table>
+              </div>
+
+              <hr class="my-4" />
+              <h2 class="h4">Política de privacidade</h2>
+              <p class="text-body-secondary mb-0">Este aplicativo não armazena qualquer dado dos usuários e nem os fornece a terceiros.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="border-top bg-white py-3" id="footer">
+      <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2 small text-body-secondary">
+        <span>PlayJS &copy; 2020 Vitor Guia</span>
+        <a href="/#/about" rel="jslicense">Mais informações</a>
+      </div>
+    </footer>
+
+    <!-- CodeMirror -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/mode/javascript/javascript.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/addon/selection/active-line.js"></script>
+
+    <!-- Bootstrap -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      const editor = CodeMirror.fromTextArea(document.getElementById('code'), {
+        mode: 'application/javascript',
+        lineNumbers: true,
+        styleActiveLine: true,
+      })
+    </script>
+    <script src="/assets/js/app.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/ws.js')
+      }
+    </script>
+  </body>
+</html>
